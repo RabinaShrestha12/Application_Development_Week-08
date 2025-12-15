@@ -1,0 +1,47 @@
+﻿@page "/simple-calculator"
+@inject NavigationManager Nav
+
+<!-- Back Button -->
+<button @onclick="GoBack" style="margin-bottom:15px; padding:5px 10px; font-size:16px;">
+    ⬅ Back
+</button>
+
+<h3>Simple Calculator</h3>
+
+<div style="margin-bottom:10px;">
+    <input type="number" @bind="Number1" placeholder="Enter first number" style="margin-right:5px;" />
+    <input type="number" @bind="Number2" placeholder="Enter second number" />
+</div>
+
+<div style="margin-bottom:10px;">
+    <button @onclick="Add">Add</button>
+    <button @onclick="Subtract">Subtract</button>
+    <button @onclick="Multiply">Multiply</button>
+    <button @onclick="Divide">Divide</button>
+</div>
+
+<div>
+    <strong>Result: </strong>@Result
+</div>
+
+@code {
+    private double Number1 { get; set; }
+    private double Number2 { get; set; }
+    private string Result { get; set; }
+
+    private void Add() => Result = (Number1 + Number2).ToString();
+    private void Subtract() => Result = (Number1 - Number2).ToString();
+    private void Multiply() => Result = (Number1 * Number2).ToString();
+    private void Divide()
+    {
+        if (Number2 != 0)
+            Result = (Number1 / Number2).ToString();
+        else
+            Result = "Cannot divide by zero!";
+    }
+
+    private void GoBack()
+    {
+        Nav.NavigateTo("/"); // Navigate to home page
+    }
+}

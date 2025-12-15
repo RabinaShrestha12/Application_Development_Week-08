@@ -1,0 +1,67 @@
+﻿@page "/FoodMenu"
+@using System.Linq
+@using Week_08.Components.Layout
+@layout ProductLayout
+@inject NavigationManager Nav
+
+<!-- Back Button -->
+<button @onclick="GoBack" style="margin-bottom:15px; padding:5px 10px; font-size:16px;">
+    ⬅ Back
+</button>
+
+<h2 class="mb-4">Our Food Menu</h2>
+
+<!-- Sorting Buttons -->
+<div style="margin-bottom:15px;">
+    <button @onclick="SortByPrice" class="btn btn-primary me-2">Sort by Price</button>
+    <button @onclick="SortByName" class="btn btn-secondary">Sort by Name</button>
+</div>
+
+<!-- Food Items Grid -->
+<div class="d-flex flex-wrap">
+    @foreach (var item in FoodItems)
+    {
+        <ItemCard Name="@item.Name"
+                  Ingredients="@item.Ingredients"
+                  Price="@item.Price"
+                  Image="@item.Image" />
+    }
+</div>
+
+@code {
+    public class FoodItem
+    {
+        public string Name { get; set; }
+        public string Ingredients { get; set; }
+        public decimal Price { get; set; }
+        public string Image { get; set; }  // Added Image property
+    }
+
+    private List<FoodItem> FoodItems = new()
+{
+    new FoodItem { Name="Margherita Pizza", Ingredients="Cheese, Tomato, Basil", Price=12.99M, Image="/Images/pizza.jpg" },
+    new FoodItem { Name="Veggie Burger", Ingredients="Lettuce, Tomato, Patty, Sauce", Price=9.99M, Image="/Images/burger.jpeg" },
+    new FoodItem { Name="Caesar Salad", Ingredients="Lettuce, Croutons, Parmesan, Caesar Dressing", Price=7.99M, Image="/Images/salad.jpg" },
+    new FoodItem { Name="Spaghetti Carbonara", Ingredients="Pasta, Egg, Pancetta, Parmesan", Price=11.50M, Image="/Images/carbonara.jpg" },
+    new FoodItem { Name="Chocolate Cake", Ingredients="Cocoa, Flour, Sugar, Butter", Price=6.50M, Image="/Images/cake.webp" }
+};
+
+
+    // Back button logic
+    void GoBack()
+    {
+        Nav.NavigateTo("/"); // Navigate to home page
+    }
+
+    // Sort food items by Price
+    void SortByPrice()
+    {
+        FoodItems = FoodItems.OrderBy(item => item.Price).ToList();
+    }
+
+    // Sort food items by Name
+    void SortByName()
+    {
+        FoodItems = FoodItems.OrderBy(item => item.Name).ToList();
+    }
+}
